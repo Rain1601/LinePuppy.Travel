@@ -1,9 +1,10 @@
-export type Trip = {
+export type Entry = {
   id: string;
+  kind: "travel" | "daily";
   title: string;
   date: string;
   location: string;
-  coords: [number, number];
+  coords?: [number, number];
   emoji: string;
   color: string;
   note: string;
@@ -11,9 +12,10 @@ export type Trip = {
   photos: string[];
 };
 
-export const trips: Trip[] = [
+export const trips: Entry[] = [
   {
     id: "disney",
+    kind: "travel",
     title: "一起走进童话里 × 2",
     date: "2025.08 · 2026.02",
     location: "上海迪士尼乐园",
@@ -29,7 +31,33 @@ export const trips: Trip[] = [
     ],
   },
   {
+    id: "xian",
+    kind: "travel",
+    title: "西安的小狗和你",
+    date: "2025-09-27",
+    location: "西安",
+    coords: [34.3416, 108.9398],
+    emoji: "🥟",
+    color: "peach",
+    note: "白裙子的你蹲下来和一只棕色泰迪打招呼，像电影里的一格。那天的西安有温柔的光。",
+    puppy: "/puppies/running-sketch.png",
+    photos: ["/photos/xian-2025-09-27.jpg"],
+  },
+  {
+    id: "uniqlo",
+    kind: "daily",
+    title: "一起逛优衣库的下午",
+    date: "2025-09-29",
+    location: "日常 · 优衣库",
+    emoji: "🧺",
+    color: "mint",
+    note: "你在镜子前挑毛衣，光打在你脸上刚刚好。很多周末我们就这样，哪都不去，也很幸福。",
+    puppy: "/puppies/hearts.png",
+    photos: ["/photos/uniqlo-2025-09-29.jpg"],
+  },
+  {
     id: "hongshan",
+    kind: "travel",
     title: "去看你最爱的小动物",
     date: "2025-10-26",
     location: "南京 · 红山森林动物园",
@@ -39,5 +67,17 @@ export const trips: Trip[] = [
     note: "你穿着小狗 T 恤的时候像刚从插画里跑出来的。动物园走了一整天，我们都累瘫了但很开心。",
     puppy: "/puppies/standing.png",
     photos: ["/photos/nanjing-zoo-2025-10-26.jpg"],
+  },
+  {
+    id: "portrait-1124",
+    kind: "daily",
+    title: "那天你托着下巴看我",
+    date: "2025-11-24",
+    location: "日常 · 晚餐后的咖啡馆",
+    emoji: "☕",
+    color: "lilac",
+    note: "你把下巴轻轻放在手臂上，眼睛弯弯地看过来。我偷偷按下快门的时候心跳得很响。",
+    puppy: "/puppies/flower.png",
+    photos: ["/photos/portrait-2025-11-24.jpg"],
   },
 ];

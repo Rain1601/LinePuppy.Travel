@@ -20,7 +20,11 @@ const puppyIcon = (src: string) =>
   });
 
 export default function TravelMap() {
-  const path = useMemo(() => trips.map((t) => t.coords), []);
+  const travelTrips = useMemo(
+    () => trips.filter((t): t is typeof t & { coords: [number, number] } => t.kind === "travel" && !!t.coords),
+    []
+  );
+  const path = useMemo(() => travelTrips.map((t) => t.coords), [travelTrips]);
   return (
     <div className="relative rounded-3xl overflow-hidden sketch-border" style={{ height: 520 }}>
       <MapContainer
@@ -42,7 +46,7 @@ export default function TravelMap() {
             opacity: 0.85,
           }}
         />
-        {trips.map((t) => (
+        {travelTrips.map((t) => (
           <Marker key={t.id} position={t.coords} icon={puppyIcon(t.puppy)}>
             <Popup>
               <div className="text-ink" style={{ minWidth: 200 }}>

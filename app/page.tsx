@@ -35,19 +35,19 @@ export default function Home() {
             />
           </div>
           <div>
-            <p className="text-ink-soft text-sm tracking-wider uppercase">our little travel journal</p>
+            <p className="text-ink-soft text-sm tracking-wider uppercase">our growing diary · since 2025</p>
             <h1
               className="text-5xl md:text-7xl text-ink leading-tight mt-1"
               style={{ fontFamily: "var(--font-caveat)" }}
             >
-              我和你的<span className="text-[#ff8fa6]">旅行手帐</span>
+              我和你的<span className="text-[#ff8fa6]">成长日记</span>
               <span className="inline-block align-middle ml-2">
                 <Image src="/puppies/sketch-small.png" alt="" width={60} height={60} className="inline wiggle" />
               </span>
             </h1>
             <p className="mt-3 text-ink-soft max-w-lg leading-relaxed">
-              把我们一起去过的每个地方，都画进这本小本子里。<br />
-              线条小狗陪着我们，从一个城市跑到下一个城市。
+              去过的每个地方、一起度过的每个普通下午，<br />
+              都画进这本小本子里。线条小狗陪着我们，一起慢慢长大。
             </p>
           </div>
         </div>
@@ -71,9 +71,12 @@ export default function Home() {
       <section className="max-w-5xl mx-auto px-6 py-16">
         <div className="flex items-center gap-3 mb-8">
           <Image src="/puppies/couple-lollipop.png" alt="" width={90} height={70} className="float-y" />
-          <h2 className="text-4xl text-ink" style={{ fontFamily: "var(--font-caveat)" }}>
-            一页一页的回忆
-          </h2>
+          <div>
+            <h2 className="text-4xl text-ink leading-none" style={{ fontFamily: "var(--font-caveat)" }}>
+              一页一页的日记
+            </h2>
+            <p className="text-ink-soft text-sm mt-1">旅行 · 日常 · 一切值得记住的瞬间</p>
+          </div>
         </div>
 
         <div className="flex flex-col gap-12">
@@ -87,11 +90,22 @@ export default function Home() {
 
               <div className="flex items-start justify-between gap-3">
                 <div className="flex-1">
-                  <div className="text-xs text-ink-soft tracking-wider">{t.date}</div>
+                  <div className="flex items-center gap-2 text-xs text-ink-soft tracking-wider">
+                    <span>{t.date}</span>
+                    <span
+                      className={`px-2 py-0.5 rounded-full border border-[#4a3b36] text-[11px] ${
+                        t.kind === "travel" ? "bg-[#ffd9c7]" : "bg-[#c8e8d8]"
+                      }`}
+                    >
+                      {t.kind === "travel" ? "✈ 旅行" : "☕ 日常"}
+                    </span>
+                  </div>
                   <h3 className="text-4xl mt-1 text-ink leading-tight" style={{ fontFamily: "var(--font-caveat)" }}>
                     {t.title}
                   </h3>
-                  <div className="text-sm text-ink-soft mt-1">📍 {t.location}</div>
+                  <div className="text-sm text-ink-soft mt-1">
+                    {t.kind === "travel" ? "📍" : "·"} {t.location}
+                  </div>
                 </div>
                 <div
                   className={`${colorMap[t.color]} w-16 h-16 rounded-full flex items-center justify-center text-2xl sketch-border shrink-0`}
